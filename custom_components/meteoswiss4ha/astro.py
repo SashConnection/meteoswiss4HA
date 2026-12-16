@@ -118,15 +118,20 @@ def day_length(day: date, lat: float, lon: float) -> float | None:
 _saints: dict[str, list[str]] | None = None
 
 
-def saint_of(day: date, language: str) -> str | None:
-    """Saint or feast of a day in a language (de, fr, it, rm, en)."""
+def load_saints() -> None:
+    """Read the saints file once (blocking: call it in the executor)."""
     global _saints  # noqa: PLW0603 - small read-only cache
     if _saints is None:
         try:
             _saints = json.loads(SAINTS_FILE.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             _saints = {}
-    names = _saints.get(language) or _saints.get("en") or []
+
+
+def saint_of(day: date, language: str) -> str | None:
+    """Saint or feast of a day in a language (de, fr, it, rm, en)."""
+    saints = _saints or {}
+    names = saints.get(language) or saints.get("en") or []
     days = (31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
     index = sum(days[: day.month - 1]) + day.day - 1
     return names[index] if index < len(names) else None

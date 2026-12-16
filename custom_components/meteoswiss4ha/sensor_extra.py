@@ -12,7 +12,7 @@ from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
 from homeassistant.const import UnitOfEnergy, UnitOfTemperature, UnitOfTime
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 
@@ -232,8 +232,13 @@ class _Clock(_Extra):
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()
         self.async_on_remove(
-            async_track_time_interval(self.hass, lambda _now: self.async_write_ha_state(), timedelta(minutes=10))
+            async_track_time_interval(self.hass, self._async_tick, timedelta(minutes=10))
         )
+
+    @callback
+    def _async_tick(self, _now: datetime) -> None:
+        """Refresh from the clock (in the event loop: Home Assistant refuses other threads)."""
+        self.async_write_ha_state()
 
 
 class MoonPhaseSensor(_Clock):

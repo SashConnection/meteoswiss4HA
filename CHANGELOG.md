@@ -3,6 +3,13 @@
 Versions follow the calendar: `YEAR.MONTH.N` (N starts at 0 each month), like Home Assistant.
 The minimum Home Assistant version is a separate setting (2026.1).
 
+## 2026.12.0
+
+- Fixed: the Moon phase, Day length and Saint of the day sensors were refreshed from the wrong thread every 10 minutes. Home Assistant refused it and logged "calls async_write_ha_state from a thread other than the event loop, which may cause Home Assistant to crash or data to corrupt". The refresh was blocked before anything was written: your database was not damaged by it.
+- Fixed: the saints calendar is read without blocking Home Assistant.
+- Fixed: a deprecation warning of the air quality sensors with Home Assistant 2026.9 and newer.
+- Lighter history database: long or constantly changing attributes (forecasts, hourly production, radar timeline, station lists, warning texts…) are no longer recorded. They stay visible in the entities and the cards.
+
 ## 2026.11.13
 
 The big update: everything of the 2026.11.12b0 pre-release (below), plus:

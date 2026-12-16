@@ -6,7 +6,6 @@ from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
 from homeassistant.const import (
-    CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
     UnitOfLength,
     UnitOfPressure,
     UnitOfTemperature,
@@ -18,6 +17,8 @@ from .coordinator import MeteoSwissConfigEntry
 from .entity import MeteoSwissEntity
 from .indicators import swimming
 
+# Home Assistant renamed its constant in 2026.9 (the old name logs a warning): same text in all versions.
+MICROGRAMS_PER_CUBIC_METER = "\u03bcg/m\u00b3"
 FOEN = "FOEN (BAFU), provisional data"
 
 
@@ -230,7 +231,7 @@ class AirValueSensor(_Base):
         "pm10": SensorDeviceClass.PM10,
         "pm25": SensorDeviceClass.PM25,
     }
-    _attr_native_unit_of_measurement = CONCENTRATION_MICROGRAMS_PER_CUBIC_METER
+    _attr_native_unit_of_measurement = MICROGRAMS_PER_CUBIC_METER
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, c, e, kind: str) -> None:

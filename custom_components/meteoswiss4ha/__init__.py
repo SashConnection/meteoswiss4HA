@@ -48,6 +48,7 @@ from .coordinator import (
 from .fog import FogCoordinator
 from .history import HistoryCoordinator
 from .nowcast import NowcastCoordinator
+from .astro import load_saints
 from .air import AirCoordinator, nearest_site
 from .hydro import HydroCoordinator, default_stations
 from .station_now import StationNowCoordinator
@@ -74,6 +75,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         ]
     )
     async_register_views(hass)
+    await hass.async_add_executor_job(load_saints)
 
     # Cards: load the module on every dashboard.
     add_extra_js_url(hass, MODULE_URL)

@@ -814,6 +814,8 @@ Code and pictograms: MIT License.
 
 # What's new, version by version
 
+**2026.12.0** — Fixes the log error of the moon, day length and saint of the day sensors; lighter history database.
+
 **2026.11.13** — the big one
 - **Rivers** (FOEN): the Aare in Bern and about 230 stations — water temperature with swimming comfort, discharge, level, flood danger. New *Rivers* card.
 - **Air quality** (NABEL): ozone, NO₂, PM10, PM2.5, overall level and an *Ozone peak* sensor. New *Air quality* card.

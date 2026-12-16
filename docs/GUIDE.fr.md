@@ -793,6 +793,8 @@ Sources : MétéoSuisse (Open Data, CC BY 4.0), alertes MétéoSuisse via MeteoA
 
 # Les nouveautés, version par version
 
+**2026.12.0** — Corrige l’erreur du journal des capteurs lune, durée du jour et saint du jour ; historique plus léger dans la base de données.
+
 **2026.11.13** — la grosse mise à jour
 - **Rivières** (OFEV) : l’Aar à Berne et environ 230 stations — température de l’eau avec le confort de baignade, débit, niveau, danger de crue. Nouveau panneau *Rivières*.
 - **Qualité de l’air** (NABEL) : ozone, NO₂, PM10, PM2.5, niveau général et capteur *Pic d’ozone*. Nouveau panneau *Qualité de l’air*.

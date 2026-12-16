@@ -24,6 +24,7 @@ from homeassistant.util import dt as dt_util
 
 from .api import POINT_TYPE_POSTAL_CODE, MeteoSwissClient, MeteoSwissError
 from .const import ATTRIBUTION, DOMAIN, MANUFACTURER, WARNINGS_UPDATE_INTERVAL
+from .entity import UNRECORDED_ATTRIBUTES
 from .events import LevelEventMixin
 from .hazards import LEVELS, WARNING_KINDS, HazardClient, WeatherWarning, warnings_at
 
@@ -131,6 +132,7 @@ class PlaceWarningSensor(LevelEventMixin, CoordinatorEntity[WarningsCoordinator]
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = list(LEVELS)
     _event_type = "warning"
+    _unrecorded_attributes = UNRECORDED_ATTRIBUTES
 
     def __init__(self, coordinator: WarningsCoordinator, entry, place: Place, kind: str) -> None:
         """Initialize the sensor."""

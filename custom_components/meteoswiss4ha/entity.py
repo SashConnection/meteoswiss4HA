@@ -12,6 +12,17 @@ from .const import ATTRIBUTION, DOMAIN, MANUFACTURER
 from .coordinator import MeteoSwissConfigEntry
 
 
+# Long or constantly changing attributes: shown live, not written to the history database.
+UNRECORDED_ATTRIBUTES = frozenset(
+    {
+        "forecast", "escape_forecast", "hourly", "timeline", "stations", "upcoming", "measurements", "limits",
+        "description", "instruction", "problems", "radar_time", "forecast_time", "forecast_reference_time",
+        "measured_at", "icons_url", "source",
+        "description_de", "description_fr", "description_it", "description_en",
+    }
+)
+
+
 class MeteoSwissEntity[_CoordinatorT: DataUpdateCoordinator](
     CoordinatorEntity[_CoordinatorT]
 ):
@@ -19,6 +30,7 @@ class MeteoSwissEntity[_CoordinatorT: DataUpdateCoordinator](
 
     _attr_attribution = ATTRIBUTION
     _attr_has_entity_name = True
+    _unrecorded_attributes = UNRECORDED_ATTRIBUTES
 
     def __init__(self, coordinator: _CoordinatorT, entry: MeteoSwissConfigEntry) -> None:
         """Initialize the entity and attach it to the location device."""
