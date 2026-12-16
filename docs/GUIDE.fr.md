@@ -71,10 +71,13 @@ Données officielles de MétéoSuisse, panneaux et automatisations prêts à l�
 
 Il faut Home Assistant **2026.1** ou plus récent, et [HACS](https://hacs.xyz).
 
-1. Ouvrez **HACS**, puis le menu **⋮ → Dépôts personnalisés**.
-2. Collez `https://github.com/SashConnection/meteoswiss4HA`, catégorie **Intégration**, puis **Ajouter**.
-3. Cherchez **MeteoSwiss Complete For HA** dans HACS, ouvrez-la et cliquez **Télécharger**.
-4. **Redémarrez Home Assistant** : *Paramètres → Système → ⏻ (en haut à droite) → Redémarrer Home Assistant*.
+MeteoSwiss Complete For HA est dans le **catalogue officiel de HACS** : rien à ajouter, il suffit de la chercher.
+
+1. Ouvrez **HACS** et cherchez **MeteoSwiss Complete For HA** — ou cliquez ici : [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=SashConnection&repository=meteoswiss4HA&category=integration)
+2. Ouvrez-la et cliquez **Télécharger**.
+3. **Redémarrez Home Assistant** : *Paramètres → Système → ⏻ (en haut à droite) → Redémarrer Home Assistant*.
+
+> Introuvable dans HACS ? Rechargez d’abord la page de HACS. En secours : **⋮ → Dépôts personnalisés**, collez `https://github.com/SashConnection/meteoswiss4HA`, catégorie **Intégration**, puis **Ajouter**, et continuez à l’étape 2.
 
 <a id="etape-2"></a>
 
